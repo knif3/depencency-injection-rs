@@ -63,7 +63,7 @@ impl Injectable for UserService {
         }
     }
 
-    async fn initialize(&self) -> Result<(), Self::Error> {
+    async fn initialize(&self) -> Result<Self::Output, Self::Error> {
         self.db.connect().await?;
         Ok(())
     }
@@ -100,7 +100,7 @@ impl LazyInjectable for PluginManager {
         }
     }
 
-    async fn initialize(&self) -> Result<(), Self::Error> {
+    async fn initialize(&self) -> Result<Self::Output, Self::Error> {
         // Resolve dependencies as needed
         let config = self.container.resolve::<Config>();
         Ok(())
@@ -222,7 +222,7 @@ impl Injectable for AppInitializer {
         }
     }
 
-    async fn initialize(&self) -> Result<(), Self::Error> {
+    async fn initialize(&self) -> Result<Self::Output, Self::Error> {
         self.db.connect().await?;
         self.cache.connect().await?;
         self.queue.start().await?;

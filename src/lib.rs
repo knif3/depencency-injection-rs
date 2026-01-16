@@ -69,7 +69,7 @@ use std::sync::{Arc, OnceLock};
 ///         }
 ///     }
 ///
-///     async fn initialize(&self) -> Result<(), Self::Error> {
+///     async fn initialize(&self) -> Result<Self::Output, Self::Error> {
 ///         // Perform async initialization
 ///         self.db.connect().await?;
 ///         Ok(())
@@ -120,7 +120,7 @@ pub trait Injectable: Send + Sync + 'static {
 ///         }
 ///     }
 ///
-///     async fn initialize(&self) -> Result<(), Self::Error> {
+///     async fn initialize(&self) -> Result<Self::Output, Self::Error> {
 ///         // Can resolve more dependencies dynamically
 ///         let config = self.container.resolve::<Config>();
 ///         Ok(())
@@ -642,7 +642,7 @@ mod tests {
             }
         }
 
-        async fn initialize(&self) -> Result<bool, String> {
+        async fn initialize(&self) -> Result<Self::Output, Self::Error> {
             Ok(true)
         }
     }
@@ -661,7 +661,7 @@ mod tests {
             }
         }
 
-        async fn initialize(&self) -> Result<bool, String> {
+        async fn initialize(&self) -> Result<Self::Output, Self::Error> {
             let _db = self.db.get();
             Ok(true)
         }
